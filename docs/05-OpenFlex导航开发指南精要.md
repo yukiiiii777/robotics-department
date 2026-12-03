@@ -35,23 +35,31 @@
 ### 2.1 建图（生成 3D 地图）
 
 ```bash
+#先进入导航根目录
 cd ~/openflex_all/openflex_ws
+
+#新开三个终端，都输入初始化命令
 source install/setup.bash
 
-#检查底盘
-ros2 launch swerve_navigation mapping.launch.py
+#第一个终端：检查底盘
+ros2 launch swerve_bringup swerve_drive.launch.py
 
-#另开终端启动键盘控制
+#第二个终端：启动键盘控制
 ros2 run swerve_bringup swerve_teleop.py
 
-export MAP_NAME=your_map
+#检查完毕后将检查底盘（第一个终端）进程关闭，保留键盘控制（第二个终端）进程
+
+#在第三个终端里创建3D地图目录，注意地图名MAP_NAME不能重复，每次创建都要用之前没用过的名字
 mkdir -p "$HOME/MID_360_nav/openflex_maps/3d/$MAP_NAME"
 
-```
+#在第三个终端里启动建图节点
+ros2 launch swerve_navigation mapping.launch.py
 
-RViz 关注 `/pgo/global_cloud` 与 `/fastlio2/body_cloud`，完成后保存：
+```
+#建图完成后保存：
 
 ```bash
+mkdir -p "$HOME/MID_360_nav/openflex_maps/3d/$MAP_NAME"
 ros2 service call /pgo/save_maps interface/srv/SaveMaps \
   "{file_path: '$HOME/MID_360_nav/openflex_maps/3d/$MAP_NAME', save_patches: true}"
 ```
