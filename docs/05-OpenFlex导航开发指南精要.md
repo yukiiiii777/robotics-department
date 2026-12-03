@@ -37,9 +37,16 @@
 ```bash
 cd ~/openflex_all/openflex_ws
 source install/setup.bash
+
+#检查底盘
+ros2 launch swerve_navigation mapping.launch.py
+
+#另开终端启动键盘控制
+ros2 run swerve_bringup swerve_teleop.py
+
 export MAP_NAME=your_map
 mkdir -p "$HOME/MID_360_nav/openflex_maps/3d/$MAP_NAME"
-ros2 launch swerve_navigation mapping.launch.py
+
 ```
 
 RViz 关注 `/pgo/global_cloud` 与 `/fastlio2/body_cloud`，完成后保存：
